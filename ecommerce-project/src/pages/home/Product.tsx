@@ -1,9 +1,9 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/home/Product.tsx".
 import { Link } from 'react-router';
 import { AddToCart } from '../../components/AddToCart';
 import { formatMoney } from '../../utils/money';
 import type { Product as ProductType } from '../../types';
 
-/** One card in the home page's product grid. */
 export function Product({ product }: { product: ProductType }) {
     const productPage = `/products/${product.id}`;
 

@@ -1,8 +1,4 @@
-// Promise (Ecommerce-backend/documentation.md, routes/products.js):
-//   GET /api/products?search=...  "Search term to find products by name or
-//   keywords", case-insensitive.
-// So: the results are exactly the products whose name or a keyword contains
-// the term (ignoring case), in the usual order, whatever characters it holds.
+// Comments for this file are in CODE_NOTES.md under "fuzz/search.fuzz.test.ts".
 import fc from 'fast-check';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { runProperty } from './run-property';
@@ -20,7 +16,6 @@ beforeAll(async () => {
 });
 afterAll(() => backend?.stop());
 
-/** The promise, written independently of the backend's code. */
 function expectedMatches(term: string) {
     const wanted = term.toLowerCase();
     return products
@@ -30,8 +25,6 @@ function expectedMatches(term: string) {
 
 it('finds exactly the products whose name or keywords contain the term, ignoring case', async () => {
     const realText = [...new Set(products.flatMap((p) => [p.name, ...p.keywords]))];
-    // Pieces of real names and keywords (so there are matches), or any
-    // printable text, including &, #, +, %, ? and spaces.
     const piece = fc.constantFrom(...realText).chain((text) =>
         fc.tuple(fc.nat(text.length), fc.nat(text.length)).map(([a, b]) => text.slice(Math.min(a, b), Math.max(a, b))));
     const term = fc.tuple(

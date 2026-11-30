@@ -1,6 +1,5 @@
+// Comments for this file are in CODE_NOTES.md under "e2e/orders.spec.ts".
 import { test, expect } from './fixtures';
-
-// The default data has 2 past orders, both already delivered.
 
 test('lists the past orders', async ({ page }) => {
     await page.goto('/orders');
@@ -38,7 +37,6 @@ test('Track package shows where the package is', async ({ page, backend }) => {
 });
 
 test.describe('a package that does not exist', () => {
-    // The backend answers 404, which the browser logs.
     test.use({ allowConsoleErrors: true });
 
     test('says it cannot be found', async ({ page }) => {

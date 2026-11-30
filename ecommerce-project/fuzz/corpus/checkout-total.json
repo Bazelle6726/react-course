@@ -1,0 +1,15 @@
+{
+  "property": "checkout-total",
+  "counterexample": [
+    [
+      {
+        "product": 34,
+        "quantity": 8,
+        "delivery": "1"
+      }
+    ]
+  ],
+  "error": "expected 400 to be 201 // Object.is equality",
+  "seed": -999371860,
+  "path": "0:0"
+}

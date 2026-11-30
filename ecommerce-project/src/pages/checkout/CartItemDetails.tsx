@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/checkout/CartItemDetails.tsx".
 import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -14,20 +15,16 @@ export function CartItemDetails({ cartItem }: { cartItem: CartItemWithProduct })
     const [quantityText, setQuantityText] = useState(String(cartItem.quantity));
     const [quantityError, setQuantityError] = useState('');
 
-    // The new quantity shows straight away, and goes back if saving fails.
     const saveMutation = useSingleMutation(cartChange(
         queryClient,
         (quantity: number) => updateCartItem(cartItem.productId, { quantity }),
         (cart, quantity) => cart.map((item) =>
             item.productId === cartItem.productId ? { ...item, quantity } : item),
     ));
-    // Not instant: if the item vanished and then the delete failed, it would
-    // come back with nowhere to show the error.
     const deleteMutation = useSingleMutation({
         mutationFn: () => removeFromCart(cartItem.productId),
         onSuccess: () => refreshCart(queryClient),
     });
-    // Neither button can be used while the other's request is running.
     const isBusy = saveMutation.isPending || deleteMutation.isPending;
 
     const clearErrors = () => {
@@ -58,8 +55,6 @@ export function CartItemDetails({ cartItem }: { cartItem: CartItemWithProduct })
             cancelEditing();
             return;
         }
-        // Close the box now; the new quantity is already showing. If saving
-        // fails, the old quantity comes back with an error under it.
         setIsEditing(false);
         saveMutation.mutate(quantity);
     };

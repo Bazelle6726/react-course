@@ -1,4 +1,4 @@
-// Each page's favicon in public/, e.g. "cart" → /cart-favicon.png.
+// Comments for this file are in CODE_NOTES.md under "src/components/PageMeta.tsx".
 type Favicon = 'home' | 'cart' | 'orders' | 'tracking';
 
 type PageMetaProps = {
@@ -6,7 +6,6 @@ type PageMetaProps = {
     favicon: Favicon;
 };
 
-/** Sets the browser tab's title and icon. React moves both into <head>. */
 export function PageMeta({ title, favicon }: PageMetaProps) {
     return (
         <>

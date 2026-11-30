@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/features.test.tsx".
 import { it, expect, describe, vi, beforeEach, afterEach } from 'vitest';
 import { screen, within, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -67,7 +68,7 @@ describe('TrackingPage', () => {
 
     it('marks the right stage and fills the bar by elapsed time', async () => {
         const now = Date.now();
-        mockOrder(now - 5 * DAY, now + 5 * DAY); // halfway
+        mockOrder(now - 5 * DAY, now + 5 * DAY);
         renderAt('/tracking/o1/p1', trackingRoute);
 
         const bar = await screen.findByRole('progressbar');
@@ -187,7 +188,6 @@ describe('OrdersPage', () => {
 
         expect(axiosPost).toHaveBeenCalledWith('/api/cart-items', { productId: 'p1', quantity: 1 });
         expect(await screen.findByText('✓ Added')).toBeInTheDocument();
-        // Once when the page opened, once after adding.
         expect(getCalls('/api/cart-items')).toBe(2);
     });
 

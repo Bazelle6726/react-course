@@ -1,7 +1,4 @@
-// Runs a fast-check property for a fixed time, reports how many inputs it
-// tried, and keeps any failure: the smallest failing input is saved to
-// fuzz/corpus/<name>.json and tried first on every later run, even after the
-// bug is fixed, so it stays a regression check.
+// Comments for this file are in CODE_NOTES.md under "fuzz/run-property.ts".
 import fc from 'fast-check';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -27,18 +24,33 @@ export async function runProperty<Ts extends [unknown, ...unknown[]]>(
     const corpusFile = join(corpusDir, `${name}.json`);
     const saved = existsSync(corpusFile) ? JSON.parse(readFileSync(corpusFile, 'utf8')) : null;
     const started = Date.now();
+    const deadline = started + FUZZ_SECONDS * 1000;
 
-    const details = await fc.check(property as fc.IAsyncProperty<Ts>, {
-        numRuns: Number.MAX_SAFE_INTEGER,          // keep going until the time limit…
-        interruptAfterTimeLimit: FUZZ_SECONDS * 1000,
-        markInterruptAsFailure: false,             // …which is not a failure in itself
-        examples: saved ? [saved.counterexample as Ts] : [],
-    });
+    const isAsync = property.isAsync();
+    let inputsTried = 0;
+    let details: fc.RunDetails<Ts>;
+    let firstSlice = true;
+    do {
+        const slice: fc.Parameters<Ts> = isAsync
+            ? { numRuns: 10 }
+            : {
+                numRuns: Number.MAX_SAFE_INTEGER,
+                interruptAfterTimeLimit: Math.max(1, Math.min(2000, deadline - Date.now())),
+                markInterruptAsFailure: false,
+            };
+        details = await fc.check(property as fc.IAsyncProperty<Ts>, {
+            ...slice,
+            examples: firstSlice && saved ? [saved.counterexample as Ts] : [],
+        });
+        firstSlice = false;
+        inputsTried += details.numRuns;
+        await new Promise((resolve) => setImmediate(resolve));
+    } while (!details.failed && Date.now() < deadline);
 
     const result: FuzzResult = {
         name,
         seconds: Math.round((Date.now() - started) / 100) / 10,
-        inputsTried: details.numRuns,
+        inputsTried,
         failed: details.failed,
         seed: details.seed,
     };

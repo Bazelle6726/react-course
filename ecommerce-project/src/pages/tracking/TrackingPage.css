@@ -1,3 +1,4 @@
+/* Comments for this file are in CODE_NOTES.md under "src/pages/tracking/TrackingPage.css". */
 .tracking-page {
   max-width: 850px;
   margin-top: 90px;
@@ -5,10 +6,6 @@
   padding-left: 30px;
   padding-right: 30px;
 
-  /* margin-left: auto;
-     margin-right auto;
-     Is a trick for centering an element horizontally
-     without needing a container. */
   margin-left: auto;
   margin-right: auto;
 }

@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/product/ProductPage.tsx".
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router';
 import { Header } from '../../components/Header';
@@ -9,7 +10,6 @@ import './ProductPage.css';
 
 export function ProductPage() {
     const { productId } = useParams();
-    // The same list the home page shows, so it's usually already loaded.
     const { data: products, isPending, isError } = useQuery(productsQuery(''));
     const product = products?.find((item) => item.id === productId);
 

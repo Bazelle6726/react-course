@@ -38,6 +38,11 @@ reset (the same as sending `POST /api/reset`). If it isn't running, it deletes
 The e-commerce app's browser tests start their own copy of this backend in a
 different folder and port, so they never change this `database.sqlite`.
 
+## Code notes
+Explanations for code changed in this repository (so far `routes/cartItems.js`)
+are in [CODE_NOTES.md](CODE_NOTES.md), and the file keeps a one-line pointer to
+them. The comments that came with the course code stay where they are.
+
 ## API
 See [documentation.md](documentation.md) for every endpoint.
 

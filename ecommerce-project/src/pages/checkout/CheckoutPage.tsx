@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/checkout/CheckoutPage.tsx".
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { PageMeta } from '../../components/PageMeta';
@@ -9,10 +10,7 @@ import './CheckoutPage.css';
 
 export function CheckoutPage() {
     const cartResult = useQuery(cartQuery);
-    // Not tied to the cart, so cart changes don't refetch them. They still
-    // refresh when you return to the tab, which keeps the dates current.
     const optionsResult = useQuery(deliveryOptionsQuery);
-    // Fetched again whenever the cart is refreshed (its key starts with 'cart').
     const summaryResult = useQuery(paymentSummaryQuery);
 
     const cart = cartResult.data ?? [];

@@ -1,0 +1,10 @@
+{
+  "property": "cart-totals-exact",
+  "counterexample": [
+    0,
+    7
+  ],
+  "error": "the quantity saved: expected 42 to be 7 // Object.is equality",
+  "seed": -658744504,
+  "path": "0"
+}

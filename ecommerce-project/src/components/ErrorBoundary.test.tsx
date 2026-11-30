@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/components/ErrorBoundary.test.tsx".
 import { it, expect, describe, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -7,7 +8,6 @@ function Crash(): never {
 }
 
 beforeEach(() => {
-    // React and the boundary both log the crash; keep the test output clean.
     vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 

@@ -1,3 +1,4 @@
+/* Comments for this file are in CODE_NOTES.md under "src/pages/product/ProductPage.css". */
 .product-page {
   max-width: 950px;
   margin: 90px auto 40px;
@@ -16,7 +17,6 @@
   align-items: start;
 }
 
-/* Image above the details on narrow screens. */
 @media (max-width: 700px) {
   .product-page .product-details {
     grid-template-columns: 1fr;
@@ -83,7 +83,6 @@
   background-color: rgb(215, 237, 224);
 }
 
-/* The shared Add to Cart controls (see AddToCart.tsx). */
 .product-page .product-buy-box {
   display: flex;
   flex-direction: column;

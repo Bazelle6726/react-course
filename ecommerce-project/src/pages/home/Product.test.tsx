@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/home/Product.test.tsx".
 import { it, expect, describe, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -72,7 +73,6 @@ describe('product component', () => {
 
     it('saves to the cart before reloading it', async () => {
         const calls: string[] = [];
-        // The save only finishes a moment later, like a real request.
         axiosPost.mockImplementation(() => resolveLater(calls, 'post'));
         const { queryClient } = renderWithClient(<MemoryRouter><Product product={product} /></MemoryRouter>);
         vi.spyOn(queryClient, 'invalidateQueries').mockImplementation(async () => { calls.push('refresh cart'); });

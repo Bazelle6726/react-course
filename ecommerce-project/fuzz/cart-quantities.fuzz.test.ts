@@ -1,9 +1,4 @@
-// Promise (Ecommerce-backend/documentation.md and models/CartItem.js):
-//   POST /api/cart-items   quantity "Must be between 1 and 10"
-//   PUT  /api/cart-items   quantity "must be ≥ 1"
-//   CartItem.quantity is an INTEGER, and every money field is in whole cents.
-// So: a request is accepted only with a whole quantity in that range, and the
-// payment summary only ever holds whole cents.
+// Comments for this file are in CODE_NOTES.md under "fuzz/cart-quantities.fuzz.test.ts".
 import fc from 'fast-check';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { runProperty } from './run-property';
@@ -27,8 +22,6 @@ async function emptyCart() {
     }
 }
 
-// Whole and fractional quantities, in and out of range. Fractions are tenths,
-// so a failure shrinks to something readable like 1.5.
 const quantity = fc.oneof(
     fc.integer({ min: -2, max: 12 }),
     fc.integer({ min: -20, max: 120 }).map((tenths) => tenths / 10),
@@ -46,12 +39,12 @@ it('adding to the cart only accepts a whole quantity from 1 to 10', async () => 
     expect(result.failed, result.error).toBe(false);
 });
 
-it('changing a quantity only accepts a whole number of 1 or more', async () => {
+it('changing a quantity only accepts a whole number from 1 to 99', async () => {
     const result = await runProperty('cart-update-quantity', fc.asyncProperty(product, quantity, async (p, q) => {
         await emptyCart();
         await backend.send('POST', '/api/cart-items', { productId: productIds[p], quantity: 1 });
         const response = await backend.send('PUT', `/api/cart-items/${productIds[p]}`, { quantity: q });
-        const documented = isWhole(q) && q >= 1;
+        const documented = isWhole(q) && q >= 1 && q <= 99;
         expect(response.status < 300, `PUT quantity ${q} answered ${response.status}`).toBe(documented);
     }));
     expect(result.failed, result.error).toBe(false);

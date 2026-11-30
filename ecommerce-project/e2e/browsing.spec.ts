@@ -1,4 +1,4 @@
-// The product page, sorting and filtering, live search and instant cart updates.
+// Comments for this file are in CODE_NOTES.md under "e2e/browsing.spec.ts".
 import { test, expect } from './fixtures';
 
 const priceOf = async (text: string | null) => Number(text?.replace(/[^0-9.]/g, ''));
@@ -75,7 +75,6 @@ test('choosing a delivery option shows straight away, even on a slow connection'
     await page.goto('/checkout');
     const socks = page.locator('.cart-item-container').first();
     await expect(socks).toBeVisible();
-    // Make saving take 2 seconds.
     await page.route('**/api/cart-items/*', async (route) => {
         await new Promise((resolve) => setTimeout(resolve, 2000));
         await route.continue();
@@ -85,10 +84,8 @@ test('choosing a delivery option shows straight away, even on a slow connection'
 
     await fastest.click();
 
-    // Well before the save finishes.
     await expect(fastest.getByRole('radio')).toBeChecked({ timeout: 500 });
     await expect(socks.locator('.delivery-date')).toHaveText(`Delivery date: ${date}`, { timeout: 500 });
-    // And it's still right once the backend has answered and the cart reloads.
     await expect(page.locator('.payment-summary-row', { hasText: 'Shipping' })).toContainText('$14.98', { timeout: 5000 });
     await expect(fastest.getByRole('radio')).toBeChecked();
 });

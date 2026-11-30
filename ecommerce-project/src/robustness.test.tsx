@@ -1,5 +1,4 @@
-// Double-clicks, empty pages, loading messages, out-of-order responses and
-// the shared cart cache.
+// Comments for this file are in CODE_NOTES.md under "src/robustness.test.tsx".
 import { it, expect, describe, vi, beforeEach } from 'vitest';
 import { screen, act, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -24,7 +23,6 @@ import type { DeliveryOption, PaymentSummary as PaymentSummaryType } from './typ
 vi.mock('axios');
 
 const inRouter = (ui: ReactNode) => <MemoryRouter>{ui}</MemoryRouter>;
-// A request that never answers, so the button stays busy.
 const never = () => new Promise<never>(() => {});
 
 const socks = makeProduct({ id: 'p1', name: 'Socks' });
@@ -177,11 +175,9 @@ describe('CheckoutPage', () => {
 
         const { queryClient } = renderWithClient(inRouter(<CheckoutPage />));
         await screen.findByText('Socks');
-        // The cart changes while the first totals are still on their way.
         await act(() => refreshCart(queryClient));
         expect(await screen.findAllByText('$50.00')).not.toHaveLength(0);
 
-        // The first (now out of date) answer finally arrives.
         await act(async () => answerFirstSummary({ data: summary(1000) }));
 
         expect(screen.queryByText('$10.00')).not.toBeInTheDocument();

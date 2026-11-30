@@ -1,12 +1,10 @@
+/* Comments for this file are in CODE_NOTES.md under "src/index.css". */
 body {
   font-family: Roboto, Arial;
   color: rgb(33, 33, 33);
-  /* The <body> element has a default margin of 8px
-     on all sides. This removes the default margins. */
   margin: 0;
 }
 
-/* Remove the default margins of <p> elements. */
 p {
   margin: 0;
 }
@@ -62,11 +60,6 @@ input, select, button {
   box-shadow: none;
 }
 
-/* These styles will limit text to 2 lines. Anything
-   beyond 2 lines will be replaced with "..."
-   You can find this code by using an A.I. tool or by
-   searching in Google.
-   https://css-tricks.com/almanac/properties/l/line-clamp/ */
 .limit-text-to-2-lines {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -87,7 +80,6 @@ input, select, button {
   opacity: 0.5;
 }
 
-/* Styles for dropdown selectors. */
 select {
   color: rgb(33, 33, 33);
   background-color: rgb(255, 255, 255);
@@ -103,7 +95,6 @@ select:focus,
 input:focus {
   outline: 2px solid rgb(25, 135, 84);
 }
-/* Shown when a page can't reach the backend. */
 .load-error {
   margin: 20px;
   padding: 12px 16px;
@@ -114,7 +105,6 @@ input:focus {
   font-size: 15px;
 }
 
-/* Buttons are disabled while their request is running. */
 .button-primary:disabled,
 .button-secondary:disabled,
 button.link-primary:disabled {
@@ -126,14 +116,12 @@ button.link-primary:disabled {
   background-color: rgb(25, 135, 84);
 }
 
-/* Shown next to a button when its request fails. */
 .action-error {
   margin-top: 6px;
   font-size: 14px;
   color: rgb(176, 42, 55);
 }
 
-/* "Loading…" and empty-page messages. */
 .page-message {
   margin: 40px 20px;
   font-size: 18px;
@@ -146,7 +134,6 @@ button.link-primary:disabled {
   font-size: 16px;
 }
 
-/* Shown by ErrorBoundary when a page crashes. */
 .crash-message {
   max-width: 480px;
   margin: 80px auto;

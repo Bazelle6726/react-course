@@ -1,6 +1,4 @@
-// Starts a private copy of Ecommerce-backend for the fuzz tests: its own empty
-// folder (so its database.sqlite is new and thrown away afterwards) and its own
-// free port, so the real database and any running dev server are never touched.
+// Comments for this file are in CODE_NOTES.md under "fuzz/test-backend.ts".
 import { spawn } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -39,9 +37,8 @@ export async function startTestBackend(): Promise<TestBackend> {
     });
 
     for (let tries = 0; ; tries++) {
-        try {
-            if ((await fetch(`${url}/api/products`)).ok) break;
-        } catch { /* still starting */ }
+        const ready = await fetch(`${url}/api/products`).then((response) => response.ok, () => false);
+        if (ready) break;
         if (tries > 100) throw new Error('The test backend did not start');
         await new Promise((resolve) => setTimeout(resolve, 100));
     }

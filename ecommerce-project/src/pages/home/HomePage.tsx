@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/home/HomePage.tsx".
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router';
 import { Header } from '../../components/Header';
@@ -12,14 +13,12 @@ import './HomePage.css';
 export function HomePage() {
     const [searchParams, setSearchParams] = useSearchParams();
     const search = searchParams.get('search') ?? '';
-    // Kept in the URL, so a sorted/filtered view can be bookmarked or shared.
     const sort = parseSortOrder(searchParams.get('sort'));
     const minRating = parseMinRating(searchParams.get('rating'));
 
     const { data: products, isPending, isError, isPlaceholderData } = useQuery(productsQuery(search));
     const shown = products ? arrangeProducts(products, sort, minRating) : [];
 
-    /** Sets one URL option, leaving it out of the URL when it's the default. */
     const setOption = (name: 'sort' | 'rating', value: string, defaultValue: string) => {
         setSearchParams((current) => {
             const next = new URLSearchParams(current);
@@ -68,7 +67,6 @@ export function HomePage() {
                     </div>
                 )}
 
-                {/* While a new search loads, the old results are still shown; don't judge them. */}
                 {search && !isPlaceholderData && products?.length === 0 && (
                     <div className="no-results">
                         No products match “{search}”.

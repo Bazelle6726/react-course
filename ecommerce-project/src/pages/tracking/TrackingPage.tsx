@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/tracking/TrackingPage.tsx".
 import dayjs from 'dayjs';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router';
@@ -8,7 +9,6 @@ import './TrackingPage.css';
 
 type Status = 'Preparing' | 'Shipped' | 'Delivered';
 
-// Where a package is between the order being placed and its delivery date.
 function getProgress(orderTimeMs: number, deliveryTimeMs: number) {
     const total = deliveryTimeMs - orderTimeMs;
     const elapsed = Date.now() - orderTimeMs;
@@ -24,7 +24,6 @@ function getStatus(percent: number): Status {
 
 const STATUSES: Status[] = ['Preparing', 'Shipped', 'Delivered'];
 
-// True for an axios error whose response was a 404.
 function isNotFound(error: unknown) {
     const response = (error as { response?: { status?: number } } | null)?.response;
     return response?.status === 404;
@@ -85,7 +84,6 @@ export function TrackingPage() {
                 <div className="progress-bar-container"
                     role="progressbar" aria-label="Delivery progress"
                     aria-valuenow={Math.round(percent)} aria-valuemin={0} aria-valuemax={100}>
-                    {/* Always show a sliver so a new order doesn't look like an empty bar. */}
                     <div className="progress-bar" style={{ width: `${Math.max(percent, 5)}%` }}></div>
                 </div>
             </>

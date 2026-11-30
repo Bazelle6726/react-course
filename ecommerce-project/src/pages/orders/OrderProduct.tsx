@@ -1,7 +1,9 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/orders/OrderProduct.tsx".
 import dayjs from 'dayjs';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTimeout } from '../../adapters/useTimeout';
 import BuyAgain from '../../assets/images/icons/buy-again.png';
 import { addToCart as sendAddToCart, refreshCart } from '../../api';
 import { useSingleMutation } from '../../utils/useSingleMutation';
@@ -18,10 +20,7 @@ export function OrderProduct({ orderId, orderProduct }: OrderProductProps) {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const [justAdded, setJustAdded] = useState(false);
-    const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-    // Cancel the "✓ Added" timer if we leave the page.
-    useEffect(() => () => clearTimeout(hideTimer.current), []);
+    const hideTimer = useTimeout();
 
     const addToCart = useSingleMutation({
         mutationFn: () => sendAddToCart(orderProduct.product.id, 1),
@@ -30,8 +29,7 @@ export function OrderProduct({ orderId, orderProduct }: OrderProductProps) {
 
     const buyAgain = () => addToCart.mutate(undefined, () => {
         setJustAdded(true);
-        clearTimeout(hideTimer.current);
-        hideTimer.current = setTimeout(() => setJustAdded(false), ADDED_MESSAGE_MS);
+        hideTimer.start(() => setJustAdded(false), ADDED_MESSAGE_MS);
     });
 
     const isBusy = addToCart.isPending;

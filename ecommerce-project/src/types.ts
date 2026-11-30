@@ -1,5 +1,4 @@
-// Shapes of the data the backend sends (see Ecommerce-backend/models and routes).
-
+// Comments for this file are in CODE_NOTES.md under "src/types.ts".
 export type Product = {
     id: string;
     image: string;
@@ -18,12 +17,10 @@ export type CartItem = {
     deliveryOptionId: string;
 };
 
-/** A cart item from `/api/cart-items?expand=product`. */
 export type CartItemWithProduct = CartItem & {
     product: Product;
 };
 
-/** A delivery option from `/api/delivery-options?expand=estimatedDeliveryTime`. */
 export type DeliveryOption = {
     id: string;
     deliveryDays: number;
@@ -31,7 +28,6 @@ export type DeliveryOption = {
     estimatedDeliveryTimeMs: number;
 };
 
-/** One product in an order from `/api/orders?expand=products`. */
 export type OrderProduct = {
     productId: string;
     quantity: number;

@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/comments.mjs",
     "typecheck": "tsc -b --noEmit",
+    "fuzz": "vitest run --config vitest.fuzz.config.ts",
+    "recheck": "node scripts/recheck.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",

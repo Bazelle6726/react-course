@@ -1,13 +1,10 @@
+// Comments for this file are in CODE_NOTES.md under "src/components/ErrorBoundary.tsx".
 import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 
 type ErrorBoundaryProps = { children: ReactNode };
 type ErrorBoundaryState = { error: Error | null };
 
-/**
- * If anything inside crashes while drawing, show a message instead of a blank
- * white page. React only supports this as a class component.
- */
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     state: ErrorBoundaryState = { error: null };
 
@@ -29,7 +26,6 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 <button type="button" className="button-primary" onClick={() => window.location.reload()}>
                     Reload the page
                 </button>
-                {/* A plain link (not <Link>) so the whole app starts fresh. */}
                 <a className="link-primary" href="/">Go to the home page</a>
             </div>
         );

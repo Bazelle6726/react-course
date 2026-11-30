@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/checkout/DeliveryOptions.tsx".
 import dayjs from 'dayjs';
 import { useQueryClient } from '@tanstack/react-query';
 import { cartChange, updateCartItem } from '../../api';
@@ -13,7 +14,6 @@ type DeliveryOptionsProps = {
 export function DeliveryOptions({ cartItem, deliveryOptions }: DeliveryOptionsProps) {
     const queryClient = useQueryClient();
 
-    // The new option is ticked (and its date shown) straight away.
     const changeOption = useSingleMutation(cartChange(
         queryClient,
         (deliveryOptionId: string) =>
@@ -23,7 +23,6 @@ export function DeliveryOptions({ cartItem, deliveryOptions }: DeliveryOptionsPr
     ));
 
     const updateDeliveryOption = (deliveryOptionId: string) => {
-        // Clicking the option that's already chosen doesn't need a request.
         if (deliveryOptionId === cartItem.deliveryOptionId) return;
         changeOption.mutate(deliveryOptionId);
     };

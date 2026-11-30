@@ -1,4 +1,4 @@
-// The product page, sorting and filtering, live search and instant cart updates.
+// Comments for this file are in CODE_NOTES.md under "src/pages/browsing.test.tsx".
 import { it, expect, describe, vi, beforeEach, afterEach } from 'vitest';
 import { screen, waitFor, within, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -172,7 +172,6 @@ describe('live search', () => {
 });
 
 describe('instant cart updates', () => {
-    // A request that never answers, to look at the page before it does.
     const never = () => new Promise<never>(() => {});
     const count = () => document.querySelector('.cart-quantity');
 

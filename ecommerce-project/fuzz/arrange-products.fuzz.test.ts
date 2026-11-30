@@ -1,7 +1,4 @@
-// Promise (src/utils/products.ts, arrangeProducts):
-//   "The products to show: those with at least `minRating` stars, in the
-//    chosen order. Returns a new array and leaves `products` as it was."
-// Plus the URL helpers: "anything unknown means the default".
+// Comments for this file are in CODE_NOTES.md under "fuzz/arrange-products.fuzz.test.ts".
 import fc from 'fast-check';
 import { expect, it } from 'vitest';
 import { runProperty } from './run-property';
@@ -31,12 +28,12 @@ it('shows exactly the products with enough stars, in the chosen order, without c
             const before = structuredClone(products);
             const shown = arrangeProducts(products, sort, min);
 
-            expect(products).toEqual(before);                 // "leaves products as it was"
-            expect(shown).not.toBe(products);                 // "a new array"
-            expect(shown.map((p) => p.id).sort())             // exactly those with enough stars
+            expect(products).toEqual(before);
+            expect(shown).not.toBe(products);
+            expect(shown.map((p) => p.id).sort())
                 .toEqual(products.filter((p) => p.rating.stars >= min).map((p) => p.id).sort());
 
-            for (let i = 1; i < shown.length; i++) {           // in the chosen order
+            for (let i = 1; i < shown.length; i++) {
                 const [a, b] = [shown[i - 1], shown[i]];
                 if (sort === 'price-asc') expect(a.priceCents).toBeLessThanOrEqual(b.priceCents);
                 if (sort === 'price-desc') expect(a.priceCents).toBeGreaterThanOrEqual(b.priceCents);
@@ -45,7 +42,7 @@ it('shows exactly the products with enough stars, in the chosen order, without c
                     if (a.rating.stars === b.rating.stars) expect(a.rating.count).toBeGreaterThanOrEqual(b.rating.count);
                 }
             }
-            if (sort === 'featured') {                         // featured keeps the backend's order
+            if (sort === 'featured') {
                 expect(shown.map((p) => p.id)).toEqual(products.filter((p) => p.rating.stars >= min).map((p) => p.id));
             }
         },
@@ -58,7 +55,6 @@ it('reads any ?sort= and ?rating= value back as a valid choice', () => {
         (value) => {
             expect(SORT_OPTIONS.map((o) => o.value)).toContain(parseSortOrder(value));
             expect(RATING_FILTERS.map((f) => f.value)).toContain(parseMinRating(value));
-            // What the page writes into the URL reads back as the same choice.
             for (const option of SORT_OPTIONS) expect(parseSortOrder(option.value)).toBe(option.value);
             for (const filter of RATING_FILTERS) expect(parseMinRating(String(filter.value))).toBe(filter.value);
         },

@@ -1,10 +1,10 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/checkout/CheckoutHeader.tsx".
 import { Link } from 'react-router';
 import CheckoutLockIcon from '../../assets/images/icons/checkout-lock-icon.png';
 import Logo from '../../assets/images/logo.png';
 import MobileLogo from '../../assets/images/mobile-logo.png';
 import './CheckoutHeader.css';
 
-/** The checkout page's own header: logo, item count and a lock icon. */
 export function CheckoutHeader({ totalQuantity }: { totalQuantity: number }) {
     return (
         <div className="checkout-header">

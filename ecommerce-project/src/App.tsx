@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/App.tsx".
 import { Routes, Route, useLocation } from 'react-router';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './pages/home/HomePage';
@@ -7,12 +8,10 @@ import { TrackingPage } from './pages/tracking/TrackingPage';
 import { NotFoundPage } from './pages/not-found/NotFoundPage';
 import { ProductPage } from './pages/product/ProductPage';
 
-// Pages load their own data (see api.ts), so nothing needs passing down.
 function App() {
     const location = useLocation();
 
     return (
-        // Keyed on the page, so going back to another page clears a crash.
         <ErrorBoundary key={location.pathname}>
             <Routes>
                 <Route index element={<HomePage />} />

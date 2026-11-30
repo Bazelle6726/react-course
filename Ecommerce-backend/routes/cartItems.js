@@ -1,9 +1,12 @@
+// Comments for this file are in CODE_NOTES.md under "routes/cartItems.js".
 import express from 'express';
 import { CartItem } from '../models/CartItem.js';
 import { Product } from '../models/Product.js';
 import { DeliveryOption } from '../models/DeliveryOption.js';
 
 const router = express.Router();
+
+const MAX_QUANTITY = 99;
 
 router.get('/', async (req, res) => {
   const expand = req.query.expand;
@@ -36,6 +39,9 @@ router.post('/', async (req, res) => {
 
   let cartItem = await CartItem.findOne({ where: { productId } });
   if (cartItem) {
+    if (cartItem.quantity + quantity > MAX_QUANTITY) {
+      return res.status(400).json({ error: `The cart can hold at most ${MAX_QUANTITY} of each product` });
+    }
     cartItem.quantity += quantity;
     await cartItem.save();
   } else {
@@ -55,8 +61,8 @@ router.put('/:productId', async (req, res) => {
   }
 
   if (quantity !== undefined) {
-    if (!Number.isInteger(quantity) || quantity < 1) {
-      return res.status(400).json({ error: 'Quantity must be a whole number of 1 or more' });
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
+      return res.status(400).json({ error: `Quantity must be a whole number from 1 to ${MAX_QUANTITY}` });
     }
     cartItem.quantity = quantity;
   }

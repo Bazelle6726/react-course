@@ -1,4 +1,4 @@
-// Slow responses, failed requests, bad data and unknown pages.
+// Comments for this file are in CODE_NOTES.md under "e2e/resilience.spec.ts".
 import { test, expect } from './fixtures';
 
 test('says products are loading while they load', async ({ page }) => {
@@ -29,7 +29,6 @@ test('an unknown address shows the 404 page', async ({ page }) => {
 });
 
 test.describe('when things go wrong', () => {
-    // Each of these makes requests fail on purpose, which the browser logs.
     test.use({ allowConsoleErrors: true });
 
     test('a failed save shows an error next to it, not a pop-up', async ({ page }) => {
@@ -52,13 +51,11 @@ test.describe('when things go wrong', () => {
     });
 
     test('bad data from the backend shows the error page, not a blank screen', async ({ page }) => {
-        // Products with no rating make the product cards crash.
         await page.route('**/api/products', (route) => route.fulfill({ json: [{ id: 'broken', name: 'Broken' }] }));
         await page.goto('/');
 
         await expect(page.getByRole('alert')).toContainText('Sorry, something went wrong.');
 
-        // Once the data is fixed, the link back home works again.
         await page.unroute('**/api/products');
         await page.getByRole('link', { name: 'Go to the home page' }).click();
         await expect(page.getByTestId('product-container').first()).toBeVisible();

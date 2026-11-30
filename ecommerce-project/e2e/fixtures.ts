@@ -1,5 +1,4 @@
-// Shared setup for the browser tests. Import `test` and `expect` from here
-// instead of from '@playwright/test'.
+// Comments for this file are in CODE_NOTES.md under "e2e/fixtures.ts".
 import { test as base, expect } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
 import { BACKEND_PORT } from '../playwright.config';
@@ -10,7 +9,6 @@ type CartItem = { productId: string; quantity: number; deliveryOptionId: string 
 type Product = { id: string; name: string };
 type Order = { id: string; products: { productId: string }[] };
 
-/** Talks to the test backend directly, to set up data or check the result. */
 function createBackend(request: APIRequestContext) {
     const get = async <T>(path: string) => (await request.get(API + path)).json() as Promise<T>;
 
@@ -29,9 +27,7 @@ function createBackend(request: APIRequestContext) {
 }
 
 type Fixtures = {
-    /** The test backend. Its data is reset to the defaults before every test. */
     backend: ReturnType<typeof createBackend>;
-    /** Set with `test.use({ allowConsoleErrors: true })` in tests that expect errors. */
     allowConsoleErrors: boolean;
     pageGuard: void;
 };
@@ -41,12 +37,10 @@ export const test = base.extend<Fixtures>({
 
     backend: [async ({ request }, use) => {
         const backend = createBackend(request);
-        // Every test starts from the default products, cart and orders.
         await backend.reset();
         await use(backend);
     }, { auto: true }],
 
-    // Fails the test if the page logs an error, crashes, or opens a pop-up.
     pageGuard: [async ({ page, allowConsoleErrors }, use) => {
         const errors: string[] = [];
         const popups: string[] = [];

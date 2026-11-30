@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+// Comments for this file are in CODE_NOTES.md under "src/components/AddToCart.tsx".
+import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTimeout } from '../adapters/useTimeout';
 import { addToCart as sendAddToCart, cartChange } from '../api';
 import { useSingleMutation } from '../utils/useSingleMutation';
 import type { Product } from '../types';
@@ -7,19 +9,11 @@ import type { Product } from '../types';
 const ADDED_MESSAGE_MS = 2000;
 const QUANTITIES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-/**
- * Quantity dropdown, "Added" message and Add to Cart button, used on the
- * product cards and the product page. The header's cart count goes up
- * straight away, before the backend has answered.
- */
 export function AddToCart({ product }: { product: Product }) {
     const queryClient = useQueryClient();
     const [quantity, setQuantity] = useState(1);
     const [showAdded, setShowAdded] = useState(false);
-    const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-    // Cancel the "Added" timer if the product disappears (e.g. a new search).
-    useEffect(() => () => clearTimeout(hideTimer.current), []);
+    const hideTimer = useTimeout();
 
     const addToCart = useSingleMutation(cartChange(
         queryClient,
@@ -28,16 +22,13 @@ export function AddToCart({ product }: { product: Product }) {
             const inCart = cart.some((item) => item.productId === product.id);
             return inCart
                 ? cart.map((item) => item.productId === product.id ? { ...item, quantity: item.quantity + amount } : item)
-                // The backend gives new items the free delivery option ("1").
                 : [...cart, { productId: product.id, quantity: amount, deliveryOptionId: '1', product }];
         },
     ));
 
     const handleAddToCart = () => addToCart.mutate(quantity, () => {
-        // Show "Added" for a moment; adding again restarts the timer.
         setShowAdded(true);
-        clearTimeout(hideTimer.current);
-        hideTimer.current = setTimeout(() => setShowAdded(false), ADDED_MESSAGE_MS);
+        hideTimer.start(() => setShowAdded(false), ADDED_MESSAGE_MS);
     });
 
     return (

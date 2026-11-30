@@ -1,7 +1,4 @@
-// Promise: the "Order total" shown at checkout (GET /api/payment-summary) is
-// what the order is charged (POST /api/orders → totalCostCents). The two are
-// computed by different code: summary = beforeTax + round(beforeTax × 0.1),
-// order = round(beforeTax × 1.1).
+// Comments for this file are in CODE_NOTES.md under "fuzz/checkout-total.fuzz.test.ts".
 import fc from 'fast-check';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { runProperty } from './run-property';

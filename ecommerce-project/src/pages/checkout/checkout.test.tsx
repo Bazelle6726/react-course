@@ -1,3 +1,4 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/checkout/checkout.test.tsx".
 import { it, expect, describe, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -81,7 +82,6 @@ describe('DeliveryOptions', () => {
 
     it('saves the new option before reloading the cart', async () => {
         const calls: string[] = [];
-        // The save only finishes a moment later, like a real request.
         axiosPut.mockImplementation(() => resolveLater(calls, 'put'));
         const { queryClient } = renderWithClient(
             <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} />

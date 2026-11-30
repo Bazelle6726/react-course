@@ -1,6 +1,7 @@
+// Comments for this file are in CODE_NOTES.md under "src/pages/checkout/PaymentSummary.tsx".
 import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { placeOrder as sendOrder, refreshCart } from '../../api';
+import { ordersQuery, placeOrder as sendOrder, refreshCart } from '../../api';
 import { formatMoney } from '../../utils/money';
 import { useSingleMutation } from '../../utils/useSingleMutation';
 import type { PaymentSummary as PaymentSummaryType } from '../../types';
@@ -9,15 +10,10 @@ export function PaymentSummary({ paymentSummary }: { paymentSummary: PaymentSumm
     const navigate = useNavigate();
     const queryClient = useQueryClient();
 
-    // The button stays disabled until we've left the page, so a double-click
-    // can't place the same order twice.
     const placeOrder = useSingleMutation({
         mutationFn: () => sendOrder(),
         onSuccess: () => {
-            // Forget the old order list so the orders page loads one with the new order.
-            queryClient.removeQueries({ queryKey: ['orders'] });
-            // Absolute path: './orders' would resolve to /checkout/orders (a 404).
-            // Leave before the cart reloads, or "Your cart is empty" flashes up first.
+            queryClient.removeQueries({ queryKey: ordersQuery.queryKey });
             navigate('/orders');
             return refreshCart(queryClient);
         },

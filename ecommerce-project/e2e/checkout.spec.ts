@@ -1,6 +1,5 @@
+// Comments for this file are in CODE_NOTES.md under "e2e/checkout.spec.ts".
 import { test, expect } from './fixtures';
-
-// The default cart: 2 pairs of socks (free delivery) and 1 basketball ($4.99 delivery).
 
 test('shows each item in the cart and the item count', async ({ page }) => {
     await page.goto('/checkout');
@@ -31,7 +30,6 @@ test('choosing a delivery option updates the date and the shipping cost', async 
 
     await expect(fastest.getByRole('radio')).toBeChecked();
     await expect(socks.locator('.delivery-date')).toHaveText(`Delivery date: ${date}`);
-    // $9.99 for the socks + $4.99 for the basketball.
     await expect(page.locator('.payment-summary-row', { hasText: 'Shipping' })).toContainText('$14.98');
 });
 

@@ -1,3 +1,4 @@
+/* Comments for this file are in CODE_NOTES.md under "src/pages/home/HomePage.css". */
 .home-page {
   margin-top: 60px;
 }
@@ -5,30 +6,15 @@
 .home-page .products-grid {
   display: grid;
 
-  /* - In CSS Grid, 1fr means a column will take up the
-       remaining space in the grid.
-     - If we write 1fr 1fr ... 1fr; 8 times, this will
-       divide the grid into 8 columns, each taking up an
-       equal amount of the space.
-     - repeat(8, 1fr); is a shortcut for repeating "1fr"
-       8 times (instead of typing out "1fr" 8 times).
-       repeat(...) is a special property that works with
-       display: grid; */
   grid-template-columns: repeat(8, 1fr);
 }
 
-/* @media is used to create responsive design (making the
-   website look good on any screen size). This @media
-   means when the screen width is 2000px or less, we
-   will divide the grid into 7 columns instead of 8. */
 @media (max-width: 2000px) {
   .home-page .products-grid {
     grid-template-columns: repeat(7, 1fr);
   }
 }
 
-/* This @media means when the screen width is 1600px or
-   less, we will divide the grid into 6 columns. */
 @media (max-width: 1600px) {
   .home-page .products-grid {
     grid-template-columns: repeat(6, 1fr);
@@ -88,8 +74,6 @@
 }
 
 .home-page .product-image {
-  /* Images overflow the container by default. To prevent this, set
-     max-width and max-height to 100% to stay inside container. */
   max-width: 100%;
   max-height: 100%;
   border-radius: 5px;
@@ -138,9 +122,6 @@
   align-items: center;
   margin-bottom: 8px;
 
-  /* At first, the "Added to cart" message will
-     be invisible. Use JavaScript to change the
-     opacity and make it visible. */
   opacity: 0;
 }
 
@@ -155,7 +136,6 @@
   height: 34px;
   margin-top: 1px;
 }
-/* The page's top margin only clears the fixed header; leave a gap below it. */
 .home-page .load-error {
   margin-top: 80px;
 }
@@ -166,12 +146,10 @@
   color: rgb(120, 120, 120);
 }
 
-/* Shown for a moment after "Add to Cart" succeeds. */
 .home-page .added-to-cart.is-visible {
   opacity: 1;
 }
 
-/* The product's image and name link to its page. */
 .home-page a.product-image-container {
   text-decoration: none;
 }
@@ -186,7 +164,6 @@
   text-decoration: underline;
 }
 
-/* Product count, sort order and rating filter above the grid. */
 .home-page .product-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -205,7 +182,6 @@
   font-size: 15px;
 }
 
-/* A button that looks like a link. */
 .home-page .link-button {
   background: none;
   border: none;
