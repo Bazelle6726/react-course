@@ -88,7 +88,7 @@ Adds a product to the cart.
 ```js
 {
   "productId": "uuid",
-  // Must be between 1 and 10
+  // Must be between 1 and 10, and the cart holds at most 99 of each product
   "quantity": "number"
 }
 ```
@@ -111,7 +111,7 @@ Updates a cart item.
 **Request:**
 ```js
 {
-   // Optional, must be ≥ 1
+   // Optional, must be from 1 to 99
   "quantity": "number",
   
    // Optional

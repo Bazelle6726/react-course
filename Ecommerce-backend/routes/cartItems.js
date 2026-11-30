@@ -1,9 +1,12 @@
+// Comments for this file are in CODE_NOTES.md under "routes/cartItems.js".
 import express from 'express';
 import { CartItem } from '../models/CartItem.js';
 import { Product } from '../models/Product.js';
 import { DeliveryOption } from '../models/DeliveryOption.js';
 
 const router = express.Router();
+
+const MAX_QUANTITY = 99;
 
 router.get('/', async (req, res) => {
   const expand = req.query.expand;
@@ -30,12 +33,15 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: 'Product not found' });
   }
 
-  if (typeof quantity !== 'number' || quantity < 1 || quantity > 10) {
-    return res.status(400).json({ error: 'Quantity must be a number between 1 and 10' });
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+    return res.status(400).json({ error: 'Quantity must be a whole number from 1 to 10' });
   }
 
   let cartItem = await CartItem.findOne({ where: { productId } });
   if (cartItem) {
+    if (cartItem.quantity + quantity > MAX_QUANTITY) {
+      return res.status(400).json({ error: `The cart can hold at most ${MAX_QUANTITY} of each product` });
+    }
     cartItem.quantity += quantity;
     await cartItem.save();
   } else {
@@ -55,8 +61,8 @@ router.put('/:productId', async (req, res) => {
   }
 
   if (quantity !== undefined) {
-    if (typeof quantity !== 'number' || quantity < 1) {
-      return res.status(400).json({ error: 'Quantity must be a number greater than 0' });
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
+      return res.status(400).json({ error: `Quantity must be a whole number from 1 to ${MAX_QUANTITY}` });
     }
     cartItem.quantity = quantity;
   }

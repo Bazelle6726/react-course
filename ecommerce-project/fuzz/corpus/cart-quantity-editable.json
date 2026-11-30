@@ -1,0 +1,30 @@
+{
+  "property": "cart-quantity-editable",
+  "counterexample": [
+    [
+      {
+        "action": "add",
+        "product": 0,
+        "quantity": 1
+      },
+      {
+        "action": "update",
+        "product": 0,
+        "quantity": 81
+      },
+      {
+        "action": "add",
+        "product": 0,
+        "quantity": 9
+      },
+      {
+        "action": "add",
+        "product": 0,
+        "quantity": 10
+      }
+    ]
+  ],
+  "error": "the cart holds 100, but Update only saves 1 to 99: expected 100 to be less than or equal to 99",
+  "seed": -142396303,
+  "path": "50:3:1:6:9:7:6:7:8:7:11"
+}

@@ -1,37 +1,28 @@
-
-import axios from 'axios';
-import { Routes, Route } from 'react-router'
-import { useState, useEffect } from 'react';
-import { HomePage } from './Pages/home/HomePage'
-import { CheckoutPage } from './checkout/CheckoutPage';
-import { OrdersPage } from './Pages/orders/OrdersPage';
-import { TrackingPage } from './Pages/TrackingPage';
-import { NotFoundPage } from './Pages/NotFoundPage';
-
-import './App.css'
+// Comments for this file are in CODE_NOTES.md under "src/App.tsx".
+import { Routes, Route, useLocation } from 'react-router';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { HomePage } from './pages/home/HomePage';
+import { CheckoutPage } from './pages/checkout/CheckoutPage';
+import { OrdersPage } from './pages/orders/OrdersPage';
+import { TrackingPage } from './pages/tracking/TrackingPage';
+import { NotFoundPage } from './pages/not-found/NotFoundPage';
+import { ProductPage } from './pages/product/ProductPage';
 
 function App() {
- const [cart, setCart] = useState([]);
+    const location = useLocation();
 
-  const loadCart = async () => {
-const response = await axios.get('/api/cart-items?expand=product');
-          setCart(response.data);
-  };
-
-  useEffect(() => {
-    loadCart();
-  }, []);
-
-  return (
-    <Routes>
-      <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
-      <Route path="checkout" element={<CheckoutPage cart={cart} loadCart={loadCart} />} />
-      <Route path="orders" element={<OrdersPage cart={cart} />} />
-      <Route path="tracking" element={<TrackingPage />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
-
-  )
+    return (
+        <ErrorBoundary key={location.pathname}>
+            <Routes>
+                <Route index element={<HomePage />} />
+                <Route path="products/:productId" element={<ProductPage />} />
+                <Route path="checkout" element={<CheckoutPage />} />
+                <Route path="orders" element={<OrdersPage />} />
+                <Route path="tracking/:orderId/:productId" element={<TrackingPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+        </ErrorBoundary>
+    );
 }
 
-export default App
+export default App;
